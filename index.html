@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EntraField – Training Center Prototype v2.26</title>
+<title>EntraField – Training Center Prototype v2.27</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -2839,7 +2839,7 @@ PAGES['tc-reports'] = p => { if(!can('analytics')) return denied('access trainin
 const EF_SET=[['profile','User Profile'],['company','Company Profile'],['#','Security'],['pwd','Change Password',1],['2fa','2FA Method',1],['efnotif','Notifications'],['policies','Policies & Docs'],['incident','Incident Types'],['license','License Types'],['skills','Skill Sets'],['dept','Departments'],['taxes','Taxes']];
 PAGES['tc-settings'] = p => { if(!can('settings')) return denied('manage Training Center settings'); const tab=p.tab||(S.role==='pa'?'general':'general');
   if(!S.setDraft) S.setDraft=JSON.parse(JSON.stringify(S.settings)); const d=S.setDraft; const ro = S.role==='tm';
-  const T=[['general','General','settings'],['course','Courses','library'],['assess','Assessments','clipboard-check'],['cert','Certificates','award'],['notif','Training Notifications','bell'],['audit','Audit Log','history']].filter(t=>S.role!=='pa'||t[0]==='general');
+  const T=[['general','General','settings'],['course','Courses','library'],['assess','Assessments','clipboard-check'],['cert','Certificates','award'],['notif','Training Notifications','bell']].filter(t=>S.role!=='pa'||t[0]==='general');
   const sw=(path,dis)=>`<label class="sw"><input type="checkbox" ${getPath('S.setDraft.'+path)?'checked':''} ${dis?'disabled':''} onchange="setPath('S.setDraft.${path}',this.checked);render()"><span></span></label>`;
   const num=(path,suf,min=0,max=999)=>`<input type="number" min="${min}" max="${max}" style="width:90px" value="${getPath('S.setDraft.'+path)}" oninput="setPath('S.setDraft.${path}',+this.value)"> ${suf||''}`;
   const row=(t,dsc,ctl)=>`<div class="setrow"><div class="sl"><b>${t}</b><span>${dsc}</span></div><div class="sc">${ctl}</div></div>`;
